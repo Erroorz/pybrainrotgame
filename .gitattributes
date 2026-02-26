@@ -1,2 +1,86 @@
 # Auto detect text files and perform LF normalization
-* text=auto
+import random
+
+def deposit_bal():
+    print("*********************************************************************************")
+    print("    Ennen pelin aloittamista sinun on annettava pelattavat varat")
+    print("*********************************************************************************")
+
+    while True:
+        deposit = input("Anna pelattava summa: ")
+        if deposit.isdigit():
+            deposit = int(deposit)
+            if deposit > 0:
+                return deposit
+            else:
+                print("Anna positiivinen luku!")
+        else:
+            print("Anna pelattava summa numerona!")
+
+
+def spin_row():
+    numerot = ['1', '2', '3', '4', '5', '6', '7', '8', '9']
+    return [random.choice(numerot) for _ in range(2)]
+
+
+def print_row(row):
+    print(" | ".join(row))
+    print("*****************")
+    print("                 ")
+    print("                 ")
+
+
+def get_payout(row, bet):
+    if row[0] == '6' and row[1] == '7':
+        return bet * 67
+    return 0
+
+
+def main():
+    balance = deposit_bal()
+
+    print("*********************************************************************************")
+    print("                      Tervetuloa Teimon peliin ")
+    print(" Tavoitteena on saada kahden satunnaisen numeron yhdistelmästä kuusi ja seitsemän ")
+    print("                           ONNEA PELIIN                                           ")
+    print("*********************************************************************************")
+
+    while balance > 0:
+        print(f"Tämänhetkinen saldo = {balance}€")
+
+        bet = input("Aseta panoksesi: ")
+
+        if not bet.isdigit():
+            print("Anna panos numerona!")
+            continue
+
+        bet = int(bet)
+
+        if bet > balance:
+            print("Ei riittävästi varoja!")
+            continue
+        if bet <= 0:
+            print("Anna positiivinen panos!")
+            continue
+
+        balance -= bet
+
+        row = spin_row()
+        print("*****************")
+        print("arpoo lukuja...\n")
+        print("*****************")
+        print_row(row)
+
+        payout = get_payout(row, bet)
+
+        if payout > 0:
+            print("*******************************")
+            print(f"    VOITIT {payout} EUROA!!!!!")
+            print("*******************************")
+            balance += payout
+
+    print("Peli päättyi! Rahat loppuivat.")
+
+
+if __name__ == '__main__':
+    main()
